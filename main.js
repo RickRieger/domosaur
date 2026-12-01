@@ -15,6 +15,19 @@ function changeFontToOrange(){
 
 
 
+// Added in 2026: these two event listener challenges were missing.
+document.querySelector('#triceratops').addEventListener('click', addRedBorder);
+function addRedBorder(){
+    document.querySelector('#triceratops').style.border = '3px solid red';
+}
+
+document.querySelector('#feathers').addEventListener('click', makeHalfTransparent);
+function makeHalfTransparent(){
+    document.querySelector('#feathers').style.opacity = '0.5';
+}
+
+
+
 document.querySelector('#biggify').addEventListener("mouseover", changeDinoWidth);
 function changeDinoWidth(){
     document.querySelector('#biggify').style.width = '200px';
