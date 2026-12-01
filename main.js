@@ -1,60 +1,71 @@
-document.querySelector(`.mess-with-me`).style.fontSize = '40px';
+// Every change is made here in JavaScript, as the assignment asks.
+// Each element is found once and given a name, then used below.
 
-document.querySelector(`p.mess-with-me`).style.backgroundColor = 'green';
+const span = document.querySelector('span.mess-with-me');
+const paragraph = document.querySelector('p.mess-with-me');
+const hiddenDino = document.querySelector('#hide-me');
+const triceratops = document.querySelector('#triceratops');
+const feathers = document.querySelector('#feathers');
+const biggify = document.querySelector('#biggify');
+const row = document.querySelector('#row');
+const toggleButton = document.querySelector('#toggle');
 
-document.querySelector('#hide-me').style.display = 'none';
+// ----- Warmup challenges (no event listeners) -----
 
-document.querySelector('#triceratops').style.width = '324px';
+// 1. The span gets a 40px font
+span.style.fontSize = '40px';
 
+// 2. The paragraph gets a green background
+paragraph.style.backgroundColor = 'green';
 
+// 3. Hide the second dinosaur. display: none removes it from the layout,
+//    so the content below moves up (visibility: hidden would leave a gap).
+hiddenDino.style.display = 'none';
 
-document.querySelector('.mess-with-me').addEventListener("click", changeFontToOrange);
-function changeFontToOrange(){
-    document.querySelector('.mess-with-me').style.color = 'orange';
-}      
+// 4. The first dinosaur is 324px wide
+triceratops.style.width = '324px';
 
+// ----- Event listener challenges -----
+// Each listener is a named function, as the guidelines ask.
 
-
-// Added in 2026: these two event listener challenges were missing.
-document.querySelector('#triceratops').addEventListener('click', addRedBorder);
-function addRedBorder(){
-    document.querySelector('#triceratops').style.border = '3px solid red';
+// 1. Click the span: orange text
+function makeSpanOrange() {
+  span.style.color = 'orange';
 }
+span.addEventListener('click', makeSpanOrange);
 
-document.querySelector('#feathers').addEventListener('click', makeHalfTransparent);
-function makeHalfTransparent(){
-    document.querySelector('#feathers').style.opacity = '0.5';
+// 2. Click the first dinosaur: red border (added in 2026)
+function addRedBorder() {
+  triceratops.style.border = '3px solid red';
 }
+triceratops.addEventListener('click', addRedBorder);
 
-
-
-document.querySelector('#biggify').addEventListener("mouseover", changeDinoWidth);
-function changeDinoWidth(){
-    document.querySelector('#biggify').style.width = '200px';
-}  
-
-document.querySelector('#biggify').addEventListener("mouseout", changeDinoWidth2);
-function changeDinoWidth2(){
-    document.querySelector('#biggify').style.width = '162px';
-}  
-
-
-
-//toggle color
-const button = document.querySelector('button')
-
-button.addEventListener('click', toggleRowColor);
-function toggleRowColor(){
-    const color = document.querySelector('#row');
-    if(color.style.backgroundColor === 'red'){
-        color.style.backgroundColor = 'white'
-    }
-    else{
-        color.style.backgroundColor = 'red'
-    }
+// 3. Click the feathered dinosaur: 50% transparent (added in 2026)
+function makeHalfTransparent() {
+  feathers.style.opacity = '0.5';
 }
+feathers.addEventListener('click', makeHalfTransparent);
 
+// 4. The button switches the row's background color.
+//    Stretch goal 1: back and forth between red and white.
+function toggleRowColor() {
+  if (row.style.backgroundColor === 'red') {
+    row.style.backgroundColor = 'white';
+  } else {
+    row.style.backgroundColor = 'red';
+  }
+}
+toggleButton.addEventListener('click', toggleRowColor);
 
+// 5. Hover over the biggify dinosaur: 200px wide
+function growDino() {
+  biggify.style.width = '200px';
+}
+biggify.addEventListener('mouseover', growDino);
 
- 
-
+// Stretch goal 2: back to its original size when the mouse leaves.
+// Clearing the inline width lets style.css's 162px apply again.
+function shrinkDino() {
+  biggify.style.width = '';
+}
+biggify.addEventListener('mouseout', shrinkDino);
