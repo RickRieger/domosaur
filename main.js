@@ -43,16 +43,16 @@ function changeDinoWidth2(){
 //toggle color
 const button = document.querySelector('button')
 
-button.addEventListener('click', function() {
-
+button.addEventListener('click', toggleRowColor);
+function toggleRowColor(){
     const color = document.querySelector('#row');
     if(color.style.backgroundColor === 'red'){
-        color.style.backgroundColor = 'black'
+        color.style.backgroundColor = 'white'
     }
     else{
         color.style.backgroundColor = 'red'
-    }    
-});
+    }
+}
 
 
 
